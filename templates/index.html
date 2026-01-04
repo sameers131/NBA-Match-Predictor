@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Match Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>NBA Match Predictor</h1>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <h2>Match Prediction</h2>
+                
+                <form class="prediction-form" id="prediction-form">
+                    <div class="form-group">
+                        <label for="team-select">Your Team</label>
+                        <select id="team-select" class="select-input">
+                            <option value="">Select a team...</option>
+                            <option value="ATL">Atlanta Hawks</option>
+                            <option value="BOS">Boston Celtics</option>
+                            <option value="BKN">Brooklyn Nets</option>
+                            <option value="CHA">Charlotte Hornets</option>
+                            <option value="CHI">Chicago Bulls</option>
+                            <option value="CLE">Cleveland Cavaliers</option>
+                            <option value="DAL">Dallas Mavericks</option>
+                            <option value="DEN">Denver Nuggets</option>
+                            <option value="DET">Detroit Pistons</option>
+                            <option value="GSW">Golden State Warriors</option>
+                            <option value="HOU">Houston Rockets</option>
+                            <option value="IND">Indiana Pacers</option>
+                            <option value="LAC">LA Clippers</option>
+                            <option value="LAL">Los Angeles Lakers</option>
+                            <option value="MEM">Memphis Grizzlies</option>
+                            <option value="MIA">Miami Heat</option>
+                            <option value="MIL">Milwaukee Bucks</option>
+                            <option value="MIN">Minnesota Timberwolves</option>
+                            <option value="NOP">New Orleans Pelicans</option>
+                            <option value="NYK">New York Knicks</option>
+                            <option value="OKC">Oklahoma City Thunder</option>
+                            <option value="ORL">Orlando Magic</option>
+                            <option value="PHI">Philadelphia 76ers</option>
+                            <option value="PHX">Phoenix Suns</option>
+                            <option value="POR">Portland Trail Blazers</option>
+                            <option value="SAC">Sacramento Kings</option>
+                            <option value="SAS">San Antonio Spurs</option>
+                            <option value="TOR">Toronto Raptors</option>
+                            <option value="UTA">Utah Jazz</option>
+                            <option value="WAS">Washington Wizards</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opponent-select">Opponent Team</label>
+                        <select id="opponent-select" class="select-input">
+                            <option value="">Select opponent...</option>
+                            <option value="ATL">Atlanta Hawks</option>
+                            <option value="BOS">Boston Celtics</option>
+                            <option value="BKN">Brooklyn Nets</option>
+                            <option value="CHA">Charlotte Hornets</option>
+                            <option value="CHI">Chicago Bulls</option>
+                            <option value="CLE">Cleveland Cavaliers</option>
+                            <option value="DAL">Dallas Mavericks</option>
+                            <option value="DEN">Denver Nuggets</option>
+                            <option value="DET">Detroit Pistons</option>
+                            <option value="GSW">Golden State Warriors</option>
+                            <option value="HOU">Houston Rockets</option>
+                            <option value="IND">Indiana Pacers</option>
+                            <option value="LAC">LA Clippers</option>
+                            <option value="LAL">Los Angeles Lakers</option>
+                            <option value="MEM">Memphis Grizzlies</option>
+                            <option value="MIA">Miami Heat</option>
+                            <option value="MIL">Milwaukee Bucks</option>
+                            <option value="MIN">Minnesota Timberwolves</option>
+                            <option value="NOP">New Orleans Pelicans</option>
+                            <option value="NYK">New York Knicks</option>
+                            <option value="OKC">Oklahoma City Thunder</option>
+                            <option value="ORL">Orlando Magic</option>
+                            <option value="PHI">Philadelphia 76ers</option>
+                            <option value="PHX">Phoenix Suns</option>
+                            <option value="POR">Portland Trail Blazers</option>
+                            <option value="SAC">Sacramento Kings</option>
+                            <option value="SAS">San Antonio Spurs</option>
+                            <option value="TOR">Toronto Raptors</option>
+                            <option value="UTA">Utah Jazz</option>
+                            <option value="WAS">Washington Wizards</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="season-type-select">Season Type</label>
+                        <select id="season-type-select" class="select-input">
+                            <option value="regular">Regular Season</option>
+                            <option value="playoffs">Playoffs</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="home-game" checked>
+                            <span class="checkbox-text">Home Game</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="predict-btn" disabled>
+                        Predict Match
+                    </button>
+                </form>
+            </div>
+
+            <div class="card results-card" id="results-card" style="display: none;">
+                <h2>Prediction Results</h2>
+                
+                <div class="results-content">
+                    <div class="matchup-display">
+                        <div class="team-display">
+                            <div class="team-name" id="home-team-name">-</div>
+                            <div class="team-label">Home</div>
+                        </div>
+                        <div class="vs-divider">VS</div>
+                        <div class="team-display">
+                            <div class="team-name" id="away-team-name">-</div>
+                            <div class="team-label">Away</div>
+                        </div>
+                    </div>
+
+                    <div class="prediction-result">
+                        <div class="result-badge" id="result-badge">
+                            <span id="prediction-text">-</span>
+                        </div>
+                        <div class="probability-display">
+                            <div class="probability-bar">
+                                <div class="probability-fill" id="win-probability-bar"></div>
+                            </div>
+                            <div class="probability-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Win Probability</span>
+                                    <span class="stat-value" id="win-probability">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Loss Probability</span>
+                                    <span class="stat-value" id="loss-probability">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
