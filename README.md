@@ -64,18 +64,28 @@ Historical NBA game data is processed and used to engineer performance-based fea
 
 Two separate machine learning models are trained:
 
-One for Regular Season games
-
-One for Playoff games
+One for Regular Season games and One for Playoff games
 
 The trained models are saved as .pkl files.
 
 When a user selects teams and game conditions:
 
-The Flask backend loads the appropriate model
+     - The Flask backend loads the appropriate model
 
-Features are generated for the matchup
+     - Features are generated for the matchup
 
-The model returns a win probability prediction
+     - The model returns a win probability prediction
 
-Results are displayed instantly on the frontend.
+     - Results are displayed instantly on the frontend.
+
+# AWS
+
+Deployed my application using AWS Ubuntu EC2 and created DNS A records using Route 53 for both root and www subdomains.
+
+Configured Nginx as a reverse proxy and forwarded HTTP traffic to gunicorn
+
+Created a SystemMD service to ensure my application can restart upon failure
+
+
+
+
